@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.py
+
+# Build inputs
+requirements.txt
+*.xlsx
+
+# Scripts
+*.sh
+
+# IDE / config (SFTP has credentials)
+.vscode/
+.cursor/
+
+# OS
+.DS_Store
