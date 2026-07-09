@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>OFDS Good Practice Map</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.20.0/dist/maplibre-gl.css">
+    <script src="https://unpkg.com/maplibre-gl@5.20.0/dist/maplibre-gl.js"></script>
+    <style>
+        body { margin: 0; padding: 0; }
+        html, body, #map { height: 100%; }
+
+        .map-title {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font: 18px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-weight: 600;
+            color: #333;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(8px);
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .legend {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(8px);
+            padding: 20px 20px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-height: 82vh;
+            overflow-y: auto;
+            font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #333;
+            z-index: 1;
+        }
+        .legend h3 {
+            margin: 0 0 16px 0;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #666;
+        }
+        .legend-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            font-size: 11px;
+            color: #888;
+        }
+        .filter-group { margin-bottom: 14px; }
+        .filter-group:last-child { margin-bottom: 0; }
+        .filter-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: #555;
+            margin-bottom: 6px;
+        }
+        .filter-check {
+            display: block;
+            margin: 3px 0;
+            cursor: pointer;
+            font-size: 13px;
+            color: #444;
+        }
+        .filter-check:hover { color: #111; }
+        .filter-check input {
+            margin-right: 8px;
+            accent-color: #4a6fa5;
+        }
+
+        .maplibregl-popup {
+            max-width: 360px;
+            font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .maplibregl-popup-content {
+            padding: 16px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+        }
+        .maplibregl-popup-content strong:first-child {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .maplibregl-popup a {
+            color: #3d6cb9;
+            text-decoration: none;
+        }
+        .maplibregl-popup a:hover {
+            color: #2a4d8a;
+            text-decoration: underline;
+        }
+        .popup-record {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+            padding: 6px 0;
+        }
+        .popup-record:first-of-type { margin-top: 0; padding-top: 0; }
+        .popup-record:last-of-type { margin-bottom: 0; padding-bottom: 0; }
+        .popup-thumb {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 6px;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<div class="map-title">Operator Maps of Fibre Networks</div>
+<div class="legend">
+    <h3>Map Features</h3>
+    <div id="legend-filters"></div>
+    <div class="legend-meta" id="legend-updated"></div>
+</div>
+<script>
+    const DATA_CACHE_KEY = 'ofds-map-data-v1';
+    const DATA_POLL_MS = 60_000;
+
+    // Resolve assets under /good-practice-map/ whether or not the URL has a trailing slash.
+    const MAP_BASE = (() => {
+        const p = window.location.pathname;
+        if (p.endsWith('/')) return p;
+        if (/\.html?$/i.test(p)) return p.replace(/[^/]+$/, '');
+        return p + '/';
+    })();
+
+    function assetUrl(name) {
+        return MAP_BASE + name;
+    }
+
+    let RECORDS_BY_COUNTRY = {};
+    let COUNTRY_GEOJSON = { type: 'FeatureCollection', features: [] };
+    let FILTER_OPTIONS = [];
+    let dataUpdatedAt = null;
+    let map = null;
+    let mapReady = false;
+
+    const popup = new maplibregl.Popup({
+        closeButton: false,
+        closeOnClick: false
+    });
+
+    let hoveredFeatureId = null;
+    let lastPopupCountry = null;
+    let popupRemoveTimeout = null;
+    let popupPinned = false;
+
+    const GLOBE_SVG = 'data:image/svg+xml,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+        + '<circle cx="12" cy="12" r="10"/>'
+        + '<path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
+        + '</svg>'
+    );
+
+    function readDataCache() {
+        try {
+            const raw = localStorage.getItem(DATA_CACHE_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeDataCache(payload) {
+        try {
+            localStorage.setItem(DATA_CACHE_KEY, JSON.stringify(payload));
+        } catch (e) {}
+    }
+
+    async function fetchDataJson() {
+        const res = await fetch(assetUrl('data.json?t=' + Date.now()));
+        if (!res.ok) throw new Error('data.json fetch failed: ' + res.status);
+        return res.json();
+    }
+
+    async function fetchCountriesGeoJSON() {
+        const res = await fetch(assetUrl('countries.geojson'));
+        if (!res.ok) throw new Error('countries.geojson fetch failed: ' + res.status);
+        return res.json();
+    }
+
+    function updateLegendMeta(updatedAt) {
+        const el = document.getElementById('legend-updated');
+        if (!updatedAt) {
+            el.textContent = '';
+            return;
+        }
+        const d = new Date(updatedAt);
+        el.textContent = 'Data updated ' + (isNaN(d.getTime()) ? updatedAt : d.toLocaleString());
+    }
+
+    function buildLegend(filterOptions) {
+        const container = document.getElementById('legend-filters');
+        container.innerHTML = '';
+        filterOptions.forEach(opt => {
+            const group = document.createElement('div');
+            group.className = 'filter-group';
+            const label = document.createElement('div');
+            label.className = 'filter-label';
+            label.textContent = opt.label;
+            group.appendChild(label);
+            opt.values.forEach(val => {
+                const safeId = ('filter_' + opt.key + '_' + val).replace(/ /g, '_').replace(/\?/g, '_');
+                const wrap = document.createElement('label');
+                wrap.className = 'filter-check';
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.dataset.key = opt.key;
+                input.dataset.value = JSON.stringify(val);
+                input.id = safeId;
+                wrap.appendChild(input);
+                wrap.appendChild(document.createTextNode(' ' + val));
+                group.appendChild(wrap);
+            });
+            container.appendChild(group);
+        });
+        container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', () => applyFilterStyles());
+        });
+    }
+
+    function applyMapData(payload) {
+        RECORDS_BY_COUNTRY = payload.records_by_country || {};
+        FILTER_OPTIONS = payload.filter_options || [];
+        dataUpdatedAt = payload.updated_at || null;
+        buildLegend(FILTER_OPTIONS);
+        updateLegendMeta(dataUpdatedAt);
+        if (mapReady) applyFilterStyles();
+    }
+
+    function getActiveFilters() {
+        const filters = {};
+        document.querySelectorAll('.legend input[type="checkbox"]:checked').forEach(cb => {
+            const key = cb.dataset.key;
+            const val = JSON.parse(cb.dataset.value);
+            if (!filters[key]) filters[key] = new Set();
+            filters[key].add(val);
+        });
+        return filters;
+    }
+
+    function recordMatchesFilters(record, filters) {
+        const keys = Object.keys(filters);
+        if (keys.length === 0) return true;
+        for (const key of keys) {
+            const allowed = filters[key];
+            const val = record[key] || '';
+            if (!allowed.has(val)) return false;
+        }
+        return true;
+    }
+
+    function getFilteredRecords(countryName) {
+        const records = RECORDS_BY_COUNTRY[countryName] || [];
+        const filters = getActiveFilters();
+        if (Object.keys(filters).length === 0) return records;
+        return records.filter(r => recordMatchesFilters(r, filters));
+    }
+
+    function getFilteredGeoJSON() {
+        const filters = getActiveFilters();
+        if (Object.keys(filters).length === 0) return COUNTRY_GEOJSON;
+        const matchingCountries = new Set();
+        for (const countryName of Object.keys(RECORDS_BY_COUNTRY)) {
+            if (getFilteredRecords(countryName).length > 0) {
+                matchingCountries.add(countryName);
+            }
+        }
+        return {
+            type: 'FeatureCollection',
+            features: COUNTRY_GEOJSON.features.filter(f => matchingCountries.has(f.properties.NAME))
+        };
+    }
+
+    function getPopupThumbSrc(r) {
+        if (r.thumbnail_url) return r.thumbnail_url;
+        if (!r.url) return '';
+        try {
+            const u = new URL(r.url);
+            return u.protocol + '//' + u.hostname + '/favicon.ico';
+        } catch (e) { return ''; }
+    }
+
+    function updatePopup(countryName, lngLat) {
+        const records = getFilteredRecords(countryName);
+        let html = '<strong>' + countryName + '</strong><br>';
+        records.forEach(r => {
+            const thumbSrc = getPopupThumbSrc(r);
+            const op = r.url
+                ? '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.operator + '</a>'
+                : r.operator;
+            if (r.url) {
+                const imgTag = thumbSrc
+                    ? '<img class="popup-thumb" src="' + thumbSrc + '" alt="" onerror="this.onerror=null;this.src=GLOBE_SVG">'
+                    : '<img class="popup-thumb" src="' + GLOBE_SVG + '" alt="">';
+                html += '<div class="popup-record"><a href="' + r.url + '" target="_blank" rel="noopener">'
+                    + imgTag + '</a><span>' + op + '</span></div>';
+            } else {
+                html += '<div class="popup-record"><span>' + op + '</span></div>';
+            }
+        });
+        popup.setLngLat(lngLat).setHTML(html).addTo(map);
+    }
+
+    function applyFilterStyles() {
+        if (!map || !map.getSource('countries')) return;
+        map.getSource('countries').setData(getFilteredGeoJSON());
+        if (hoveredFeatureId !== null) {
+            try {
+                map.setFeatureState({ source: 'countries', id: hoveredFeatureId }, { hover: false });
+            } catch (e) {}
+        }
+        hoveredFeatureId = null;
+        if (lastPopupCountry) {
+            const records = getFilteredRecords(lastPopupCountry);
+            if (records.length > 0) {
+                const coords = popup.getLngLat();
+                if (coords) updatePopup(lastPopupCountry, coords);
+            } else {
+                popup.remove();
+                lastPopupCountry = null;
+            }
+        }
+    }
+
+    function initMapInteractions() {
+        map.on('mousemove', 'countries-fill', (e) => {
+            if (popupPinned) return;
+            if (e.features.length > 0) {
+                const feature = e.features[0];
+                const countryName = feature.properties.NAME;
+
+                if (hoveredFeatureId !== null) {
+                    map.setFeatureState(
+                        { source: 'countries', id: hoveredFeatureId },
+                        { hover: false }
+                    );
+                }
+                hoveredFeatureId = feature.id;
+                map.setFeatureState(
+                    { source: 'countries', id: hoveredFeatureId },
+                    { hover: true }
+                );
+
+                map.getCanvas().style.cursor = 'pointer';
+                lastPopupCountry = countryName;
+                updatePopup(countryName, e.lngLat);
+            }
+        });
+
+        function removePopupAndReset() {
+            popupPinned = false;
+            if (hoveredFeatureId !== null) {
+                try {
+                    map.setFeatureState(
+                        { source: 'countries', id: hoveredFeatureId },
+                        { hover: false }
+                    );
+                } catch (e) {}
+            }
+            hoveredFeatureId = null;
+            lastPopupCountry = null;
+            map.getCanvas().style.cursor = '';
+            popup.remove();
+        }
+
+        let justClickedCountry = false;
+        map.on('click', 'countries-fill', (e) => {
+            if (e.features.length > 0) {
+                justClickedCountry = true;
+                setTimeout(() => { justClickedCountry = false; }, 50);
+                popupPinned = true;
+                const countryName = e.features[0].properties.NAME;
+                updatePopup(countryName, e.lngLat);
+            }
+        });
+
+        map.on('click', () => {
+            if (justClickedCountry) return;
+            if (popupPinned) removePopupAndReset();
+        });
+
+        map.on('mouseleave', 'countries-fill', () => {
+            if (popupPinned) return;
+            clearTimeout(popupRemoveTimeout);
+            popupRemoveTimeout = setTimeout(removePopupAndReset, 250);
+        });
+
+        map.getContainer().addEventListener('mouseover', (e) => {
+            if (e.target.closest('.maplibregl-popup')) {
+                clearTimeout(popupRemoveTimeout);
+                popupRemoveTimeout = null;
+            }
+        });
+        map.getContainer().addEventListener('mouseout', (e) => {
+            if (e.target.closest('.maplibregl-popup') && !e.relatedTarget?.closest('.maplibregl-popup')) {
+                removePopupAndReset();
+            }
+        });
+    }
+
+    function initMap() {
+        map = new maplibregl.Map({
+            container: 'map',
+            style: {
+                version: 8,
+                sources: {
+                    cartoLight: {
+                        type: 'raster',
+                        tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'],
+                        tileSize: 256,
+                        attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+                    }
+                },
+                layers: [
+                    { id: 'carto-light', type: 'raster', source: 'cartoLight' }
+                ]
+            },
+            center: [20, 20],
+            zoom: 2
+        });
+
+        map.on('load', () => {
+            map.addSource('countries', {
+                type: 'geojson',
+                data: getFilteredGeoJSON()
+            });
+
+            map.addLayer({
+                id: 'countries-fill',
+                type: 'fill',
+                source: 'countries',
+                layout: {},
+                paint: {
+                    'fill-color': '#627BC1',
+                    'fill-opacity': [
+                        'case',
+                        ['boolean', ['feature-state', 'hover'], false],
+                        0.8,
+                        0.3
+                    ]
+                }
+            });
+
+            map.addLayer({
+                id: 'countries-outline',
+                type: 'line',
+                source: 'countries',
+                layout: {},
+                paint: {
+                    'line-color': '#627BC1',
+                    'line-width': 1
+                }
+            });
+
+            mapReady = true;
+            initMapInteractions();
+            applyFilterStyles();
+        });
+    }
+
+    async function refreshData() {
+        try {
+            const fresh = await fetchDataJson();
+            if (fresh.updated_at !== dataUpdatedAt) {
+                writeDataCache(fresh);
+                applyMapData(fresh);
+            }
+        } catch (e) {
+            console.warn('Data refresh failed', e);
+        }
+    }
+
+    async function bootstrap() {
+        const cached = readDataCache();
+        if (cached) applyMapData(cached);
+
+        try {
+            COUNTRY_GEOJSON = await fetchCountriesGeoJSON();
+        } catch (e) {
+            console.error('Failed to load countries.geojson', e);
+            document.getElementById('legend-updated').textContent = 'Failed to load map boundaries';
+            return;
+        }
+
+        initMap();
+
+        try {
+            const fresh = await fetchDataJson();
+            writeDataCache(fresh);
+            applyMapData(fresh);
+        } catch (e) {
+            console.warn('Failed to load data.json', e);
+            if (!cached) {
+                document.getElementById('legend-updated').textContent = 'Failed to load map data';
+            }
+        }
+
+        setInterval(refreshData, DATA_POLL_MS);
+    }
+
+    bootstrap();
+</script>
+</body>
+</html>

@@ -3,13 +3,14 @@
 __pycache__/
 *.py[cod]
 *.py
+!extract_and_build_map.py
 
 # Build inputs
-requirements.txt
 *.xlsx
 
 # Scripts
 *.sh
+!scripts/refresh_map.sh
 
 # IDE / config (SFTP has credentials)
 .vscode/

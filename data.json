@@ -1,0 +1,765 @@
+{
+  "updated_at": "2026-07-09T19:25:20Z",
+  "records_by_country": {
+    "United States of America": [
+      {
+        "operator": "Alaska Communications",
+        "url": "https://www.alaskacommunications.com/Business/Our-Network-Map",
+        "thumbnail_url": "thumbnails/08e5bc8fdc96.png",
+        "region": "North America",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "AP&T",
+        "url": "https://www.aptalaska.com/data-transport/",
+        "thumbnail_url": "thumbnails/84927a176daf.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Aurelion - NA",
+        "url": "https://www2.arelion.com/map-NorthAmericaNetwork",
+        "thumbnail_url": "thumbnails/27c79d6ce5af.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "Yes"
+      },
+      {
+        "operator": "GCI",
+        "url": "https://www.gci.com/-/media/files/gcib/pdf/23_08_gcib_statewide_network_map.pdf",
+        "thumbnail_url": "thumbnails/53ba725f7a12.png",
+        "region": "North America",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "Yes"
+      },
+      {
+        "operator": "Illinois Century Network",
+        "url": "https://www.illinois.gov/content/dam/soi/en/web/dceo/icn/about/network/documents/backbone_map.pdf",
+        "thumbnail_url": "thumbnails/e1d6b08c4470.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "Yes"
+      },
+      {
+        "operator": "Local Linx",
+        "url": "https://locallinx.com/the-network/",
+        "thumbnail_url": "thumbnails/5f72814d892a.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "High",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "KML on request",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Loudon County",
+        "url": "https://loudoungis.maps.arcgis.com/apps/webappviewer/index.html?id=e431d38e8ae543618de19d2881ed8d98",
+        "thumbnail_url": "thumbnails/84f1998ef621.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Uniti",
+        "url": "https://www.unitiwholesale.com/network-map/",
+        "thumbnail_url": "thumbnails/bf6475a8d95b.png",
+        "region": "North America",
+        "nodes": "No",
+        "node_accuracy": "High",
+        "spans": "Yes",
+        "span_accuracy": "",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Lumen",
+        "url": "https://www.lumen.com/en-us/resources/network-maps.html",
+        "thumbnail_url": "thumbnails/d71b1309295d.png",
+        "region": "North America",
+        "nodes": "No",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Sweden": [
+      {
+        "operator": "Aurelion - Europe",
+        "url": "https://www2.arelion.com/map-EuropeNetwork",
+        "thumbnail_url": "thumbnails/e9e254ed6c6f.png",
+        "region": "Europe",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "Yes"
+      },
+      {
+        "operator": "Easy Fibre",
+        "url": "http://easyfibre.se/dark-fibre-map/",
+        "thumbnail_url": "thumbnails/b94cfa6053d8.png",
+        "region": "Europe",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Nigeria": [
+      {
+        "operator": "BCN",
+        "url": "https://bcnnigeria.net/index.php/our-network/",
+        "thumbnail_url": "thumbnails/1d1864142ff9.png",
+        "region": "Africa",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Botswana": [
+      {
+        "operator": "Bofinet",
+        "url": "https://www.bofinet.co.bw/networks",
+        "thumbnail_url": "thumbnails/5084be19fbf7.png",
+        "region": "Africa",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Paratus Botswana",
+        "url": "https://paratus.africa/botswana/",
+        "thumbnail_url": "thumbnails/3780bd5db941.png",
+        "region": "Africa",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "Yes"
+      }
+    ],
+    "South Africa": [
+      {
+        "operator": "Broadband Infraco",
+        "url": "https://infraco.co.za/network-overview/national-connectivity/",
+        "thumbnail_url": "thumbnails/c66a7036ae04.png",
+        "region": "Africa",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Dark Fibre Africa",
+        "url": "https://dfafrica.co.za/network/coverage/",
+        "thumbnail_url": "thumbnails/40591b248b03.png",
+        "region": "Africa",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "New Zealand": [
+      {
+        "operator": "Chorus",
+        "url": "https://www.chorus.co.nz/enterprise/data-centre-connectivity",
+        "thumbnail_url": "thumbnails/1d7190c06282.png",
+        "region": "Asia Pacific",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Canada": [
+      {
+        "operator": "Connected Coast",
+        "url": "https://connectedcoast.ca/map/",
+        "thumbnail_url": "thumbnails/63d8f2f202b6.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "Yes",
+        "spans": "Yes",
+        "span_accuracy": "Yes",
+        "map_type": "Web map",
+        "data_format": "KML on request",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "CTAL",
+        "url": "https://ctal.ca/",
+        "thumbnail_url": "thumbnails/688aab3ecd80.png",
+        "region": "North America",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Rogers",
+        "url": "https://www.rogers.com/business/wholesale",
+        "thumbnail_url": "thumbnails/ab7bd682789d.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "NorthWestTel",
+        "url": "https://www.nwtel.ca/community/canada-north-fibre-loop",
+        "thumbnail_url": "thumbnails/2d0f6b30bfd3.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "Yes"
+      }
+    ],
+    "Ukraine": [
+      {
+        "operator": "DataGroup",
+        "url": "https://www.datagroup.ua/en/c2c/karta-prisutnosti",
+        "thumbnail_url": "thumbnails/38516302d70b.png",
+        "region": "Europe",
+        "nodes": "Yes",
+        "node_accuracy": "High",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "RETN",
+        "url": "https://retn.net/network/network-map",
+        "thumbnail_url": "thumbnails/375139c2578f.png",
+        "region": "Europe",
+        "nodes": "Yes",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Brazil": [
+      {
+        "operator": "Eletronet",
+        "url": "https://www.eletronet.com/rede/",
+        "thumbnail_url": "thumbnails/e796dca1bf24.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Vtal",
+        "url": "https://vtal.com/",
+        "thumbnail_url": "thumbnails/e7789579a432.png",
+        "region": "South America",
+        "nodes": "No",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "United Kingdom": [
+      {
+        "operator": "EU Networks",
+        "url": "https://map.eunetworks.com/",
+        "thumbnail_url": "thumbnails/dc5e621482bf.png",
+        "region": "Europe",
+        "nodes": "Yes",
+        "node_accuracy": "High",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Poland": [
+      {
+        "operator": "Hawe Telecom",
+        "url": "https://www.hawetelekom.com/web/index.php/en/network-map",
+        "thumbnail_url": "thumbnails/81c9d26d7e2c.png",
+        "region": "Europe",
+        "nodes": "Yes",
+        "node_accuracy": "High",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "Yes"
+      }
+    ],
+    "Georgia": [
+      {
+        "operator": "OpenNet",
+        "url": "https://maps.opennet.ge/",
+        "thumbnail_url": "thumbnails/6871612f5799.png",
+        "region": "Europe",
+        "nodes": "Yes",
+        "node_accuracy": "High",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "KML",
+        "ofds": "Yes",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Chile": [
+      {
+        "operator": "Proyecto Fibre Optica Austral",
+        "url": "https://foa.subtel.gob.cl/wp-content/uploads/2016/04/infografia_foa_actualizada-marzo2017.png",
+        "thumbnail_url": "thumbnails/01fcce14c3d9.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Spain": [
+      {
+        "operator": "Reintel",
+        "url": "https://www.reintel.es/sites/webreintel/files/REINTEL_Iberico_WEB.pdf",
+        "thumbnail_url": "thumbnails/70771507c601.png",
+        "region": "Europe",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Uganda": [
+      {
+        "operator": "Roke Telkom",
+        "url": "https://www.roketelkom.co.ug/our-network",
+        "thumbnail_url": "thumbnails/ea40d76925ff.png",
+        "region": "Africa",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Germany": [
+      {
+        "operator": "Sefe",
+        "url": "https://www.sefe-fiber.eu/fileadmin/WINGAS_LWL/Inhalt/2024-07-03-SEFE_Energy_LWL_Karte_02-jkr.pdf",
+        "thumbnail_url": "thumbnails/0f4d65c93ff5.png",
+        "region": "Europe",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Lithuania": [
+      {
+        "operator": "Skaidula",
+        "url": "https://skaidula.lt/en/network/",
+        "thumbnail_url": "thumbnails/96ff326471a4.png",
+        "region": "Europe",
+        "nodes": "No",
+        "node_accuracy": "",
+        "spans": "Yes",
+        "span_accuracy": "",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Turkey": [
+      {
+        "operator": "Turkcell",
+        "url": "https://www.superonline.net/wholesale/network-and-map",
+        "thumbnail_url": "thumbnails/785bc9211afb.png",
+        "region": "Europe",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Namibia": [
+      {
+        "operator": "Paratus Namibia",
+        "url": "https://paratus.africa/namibia/wp-content/uploads/2025/08/ParatusNamibia_CoverageMap.webp",
+        "thumbnail_url": "thumbnails/bf287d1e60dd.png",
+        "region": "Africa",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Netherlands": [
+      {
+        "operator": "Eurofiber",
+        "url": "https://www.eurofiber.com/fiber-optic-network",
+        "thumbnail_url": "thumbnails/dea45b120ca5.png",
+        "region": "Europe",
+        "nodes": "Yes",
+        "node_accuracy": "High",
+        "spans": "Yes",
+        "span_accuracy": "High",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Cameroon": [
+      {
+        "operator": "Camtel",
+        "url": "https://carrier.camtel.cm/coverage",
+        "thumbnail_url": "thumbnails/9c745238742f.png",
+        "region": "Africa",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Australia": [
+      {
+        "operator": "Vocus",
+        "url": "https://www.vocus.com.au/about-vocus/our-network",
+        "thumbnail_url": "thumbnails/fbeb42ea3d05.png",
+        "region": "Asia Pacific",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Web map",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "Yes"
+      }
+    ],
+    "Mexico": [
+      {
+        "operator": "Bestel",
+        "url": "https://www.bestel.com.mx/empresas/mapa-cobertura-eng",
+        "thumbnail_url": "thumbnails/08fcd64c2c6f.png",
+        "region": "North America",
+        "nodes": "Yes",
+        "node_accuracy": "Low",
+        "spans": "Yes",
+        "span_accuracy": "Low",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      },
+      {
+        "operator": "Ufinet",
+        "url": "https://www.ufinet.com/ufinet-mexico/",
+        "thumbnail_url": "thumbnails/7cd002a51efc.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Panama": [
+      {
+        "operator": "Ufinet",
+        "url": "https://www.ufinet.com/ufinet-panama/",
+        "thumbnail_url": "thumbnails/f2382ff90490.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Costa Rica": [
+      {
+        "operator": "Ufinet",
+        "url": "https://www.ufinet.com/ufinet-costa-rica/",
+        "thumbnail_url": "thumbnails/5e66d547c5ed.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Ecuador": [
+      {
+        "operator": "Ufinet",
+        "url": "https://www.ufinet.com/ufinet-ecuador/",
+        "thumbnail_url": "thumbnails/9397f0516e1b.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Guatemala": [
+      {
+        "operator": "Ufinet",
+        "url": "https://www.ufinet.com/ufinet-guatemala/",
+        "thumbnail_url": "thumbnails/f266db82b3de.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Nicaragua": [
+      {
+        "operator": "Ufinet",
+        "url": "https://www.ufinet.com/ufinet-nicaragua/",
+        "thumbnail_url": "thumbnails/b9c26a7c0913.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "El Salvador": [
+      {
+        "operator": "Ufinet",
+        "url": "https://www.ufinet.com/ufinet-el-salvador/",
+        "thumbnail_url": "thumbnails/ca39d94a1796.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ],
+    "Colombia": [
+      {
+        "operator": "Ufinet",
+        "url": "https://www.ufinet.com/ufinet-colombia/",
+        "thumbnail_url": "thumbnails/5666f666678e.png",
+        "region": "South America",
+        "nodes": "Yes",
+        "node_accuracy": "Medium",
+        "spans": "Yes",
+        "span_accuracy": "Medium",
+        "map_type": "Static",
+        "data_format": "",
+        "ofds": "No",
+        "owned_vs_leased": "No"
+      }
+    ]
+  },
+  "filter_options": [
+    {
+      "key": "nodes",
+      "label": "Nodes",
+      "values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "key": "map_type",
+      "label": "Map type",
+      "values": [
+        "Static",
+        "Web map"
+      ]
+    },
+    {
+      "key": "data_format",
+      "label": "Data format",
+      "values": [
+        "KML",
+        "KML on request"
+      ]
+    },
+    {
+      "key": "ofds",
+      "label": "OFDS",
+      "values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "key": "owned_vs_leased",
+      "label": "Distinguishes Owned vs Leased",
+      "values": [
+        "No",
+        "Yes"
+      ]
+    }
+  ]
+}
